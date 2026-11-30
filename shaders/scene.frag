@@ -33,24 +33,24 @@ float noise(vec2 p) {
 
 vec3 proceduralTexture(vec2 uv) {
     if (materialType == 0) {
-        // Ç½Ö½£ºµ­»Æµ×É« + ÊúÏòÌõÎÆ + ÎÛ×ÕÔëÉù
+        // Ç½Ö½
         vec3 base = vec3(0.85, 0.80, 0.55);
         float stripe = step(0.5, fract(uv.x * 20.0)) * 0.05;
         float stain = noise(uv * 8.0) * 0.15;
         return base - stripe - stain;
     } else if (materialType == 1) {
-        // µØÌº£º»Ò»Æ + Ï¸ÃÜÔëÉù
+        // µØÌº
         vec3 base = vec3(0.55, 0.50, 0.35);
         float n = noise(uv * 80.0) * 0.15;
         return base + n;
     } else if (materialType == 2) {
-        // Ìì»¨°å£ºÇ³É« + Íø¸ñ
+        // Ìì»¨°å
         vec3 base = vec3(0.75, 0.75, 0.70);
         float grid = max(step(0.96, fract(uv.x * 10.0)), step(0.96, fract(uv.y * 10.0)));
         return base - grid * 0.15;
     } else {
-        // µÆÕÖ£ºÁÁ°× + ÇáÎ¢ÉÁË¸
-        float flicker = 0.9 + 0.1 * sin(time * 20.0 + uv.x * 10.0);
+        // µÆÕÖ
+        float flicker = 1.0;
         return vec3(1.0, 1.0, 0.9) * flicker;
     }
 }
