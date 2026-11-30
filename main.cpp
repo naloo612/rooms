@@ -215,7 +215,7 @@ bool checkCollision(glm::vec3 newPos, float radius = 0.3f) {
     return true; 
 }
 
-// ---------------- 回调 ----------------
+// 回调 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
     glViewport(0, 0, width, height);
 }
